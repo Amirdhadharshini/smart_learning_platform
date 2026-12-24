@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Welcome | SmartLearn{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <span class="eyebrow">PERSONALIZED LEARNING PLATFORM</span>
+        <h1>Build the skills.<br><span>Reach your career goals.</span></h1>
+        <p>Discover your skill gaps, get course recommendations and track your learning journey in one place.</p>
+        <a class="button" href="{{ url_for('register') }}">Get started</a>
+        <a class="button secondary" href="{{ url_for('login') }}">Log in</a>
+    </div>
+    <div class="hero-card">
+        <div class="mini-label">YOUR LEARNING JOURNEY</div>
+        <div class="big-number">01</div>
+        <h3>Find your next skill</h3>
+        <p>Choose a career role and let SmartLearn help you plan what to learn next.</p>
+        <div class="progress-track"><div class="progress-fill" style="width:68%"></div></div>
+        <small>Learn · Practice · Progress</small>
+    </div>
+</section>
+<section class="feature-grid">
+    <article class="card"><div class="feature-icon">⌕</div><h3>Skill gap analysis</h3><p>Compare your current skills with the skills required for your target role.</p></article>
+    <article class="card"><div class="feature-icon">▤</div><h3>Course recommendations</h3><p>Find learning modules for the skills you still need to develop.</p></article>
+    <article class="card"><div class="feature-icon">↗</div><h3>Progress reports</h3><p>Track course completion and assessment scores.</p></article>
+</section>
+{% endblock %}

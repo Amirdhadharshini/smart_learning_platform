@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}My Skills | SmartLearn{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">SKILL INVENTORY</span><h1>What skills do you know?</h1><p class="muted">Select all the skills you have already learned.</p></div></div>
+<form method="POST" class="card">
+    <div class="checkbox-grid">
+    {% for skill in all_skills %}
+        <label class="check-option"><input type="checkbox" name="skills" value="{{ skill.skill_name }}" {% if skill.skill_name in known %}checked{% endif %}><span>{{ skill.skill_name }}</span></label>
+    {% endfor %}
+    </div>
+    <button class="button" type="submit">Save my skills</button>
+</form>
+{% endblock %}

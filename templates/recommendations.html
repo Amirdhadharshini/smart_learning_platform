@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Courses | SmartLearn{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">YOUR LEARNING PATH</span><h1>Recommended courses</h1><p class="muted">Courses matched to skills required for {{ learner.target_role or "your target role" }}.</p></div></div>
+{% if not learner.target_role %}
+<div class="card"><p>Please select a target role first.</p><a class="button" href="{{ url_for('profile') }}">Choose target role</a></div>
+{% elif not missing %}
+<div class="card"><h2>Nice work! 🎉</h2><p>You currently have all the skills listed for this target role. Keep practising and updating your skills.</p></div>
+{% else %}
+<div class="course-list">
+{% for course in courses %}
+    {% set item = progress_map.get(course.id) %}
+    <article class="card course-card">
+        <div><span class="tag missing">{{ course.skill_name }}</span><h2>{{ course.course_name }}</h2><p>{{ course.description }}</p></div>
+        <form method="POST" action="{{ url_for('update_course', course_id=course.id) }}" class="course-form">
+            <label>Learning status</label>
+            <select name="status">
+                {% for status in ["Not Started", "In Progress", "Completed"] %}
+                <option value="{{ status }}" {% if item and item.status == status %}selected{% endif %}>{{ status }}</option>
+                {% endfor %}
+            </select>
+            <label>Assessment score (0–100)</label>
+            <input type="number" name="score" min="0" max="100" value="{{ item.score if item else 0 }}" required>
+            <button class="button" type="submit">Save progress</button>
+        </form>
+    </article>
+{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

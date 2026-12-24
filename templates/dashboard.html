@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | SmartLearn{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><span class="eyebrow">LEARNER OVERVIEW</span><h1>Hello, {{ learner.name }} 👋</h1><p class="muted">Here's an overview of your learning journey.</p></div>
+    <a class="button" href="{{ url_for('profile') }}">Edit career goal</a>
+</div>
+<div class="stats-grid">
+    <div class="stat-card"><span>Target role</span><strong class="stat-role">{{ learner.target_role or "Not selected" }}</strong></div>
+    <div class="stat-card"><span>Skills you have</span><strong>{{ known|length }}</strong></div>
+    <div class="stat-card"><span>Skills to learn</span><strong>{{ missing|length }}</strong></div>
+    <div class="stat-card"><span>Courses completed</span><strong>{{ completed }} / {{ total }}</strong></div>
+</div>
+<div class="two-col">
+    <section class="card">
+        <div class="section-title"><h2>Your skill overview</h2><a href="{{ url_for('skills') }}">Manage skills →</a></div>
+        {% if required %}
+            {% for skill in required %}
+            <div class="skill-line"><span>{{ skill }}</span>{% if skill in known %}<span class="tag good">Known</span>{% else %}<span class="tag missing">To learn</span>{% endif %}</div>
+            {% endfor %}
+        {% else %}<p>Select a target role in your profile to see required skills.</p>{% endif %}
+    </section>
+    <section class="card">
+        <h2>Course completion</h2>
+        <div class="progress-track large"><div class="progress-fill" style="width:{{ percent }}%"></div></div>
+        <div class="progress-caption"><strong>{{ percent }}%</strong><span>{{ completed }} completed out of {{ total }} tracked courses</span></div>
+        <p class="muted">Update your course status in the recommendations page.</p>
+        <a class="button" href="{{ url_for('recommendations') }}">View recommended courses</a>
+    </section>
+</div>
+{% endblock %}

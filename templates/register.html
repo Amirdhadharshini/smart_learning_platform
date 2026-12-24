@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Register | SmartLearn{% endblock %}
+{% block content %}
+<div class="form-card">
+    <span class="eyebrow">CREATE YOUR ACCOUNT</span>
+    <h1>Join SmartLearn</h1>
+    <p class="muted">Start building a learning path for your career.</p>
+    <form method="POST">
+        <label>Full name</label><input name="name" required placeholder="Enter your name">
+        <label>Email address</label><input type="email" name="email" required placeholder="you@example.com">
+        <label>Password</label><input type="password" name="password" minlength="6" required placeholder="At least 6 characters">
+        <button class="button full" type="submit">Create account</button>
+    </form>
+    <p class="form-foot">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</div>
+{% endblock %}
